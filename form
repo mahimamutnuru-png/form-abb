@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ABB Lead Form</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  background: #fff;
+  padding: 25px;
+  width: 350px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: red;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: red;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>ABB Lead Form</h2>
+
+<div id="errorMsg" class="error"></div>
+
+<form id="MC2BEOUW3T7FGL3KUYQVMOLYOOGU" data-uma-forms="true" method="POST">
+
+  <input type="text" name="firstName" placeholder="First Name" required>
+
+  <input type="text" name="lastName" placeholder="Last Name" required>
+
+  <input type="text" name="company" placeholder="Company" required>
+
+  <input type="email" name="email" placeholder="Email" required>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<!-- Validation Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const form = document.getElementById("MC2BEOUW3T7FGL3KUYQVMOLYOOGU");
+  const errorDiv = document.getElementById("errorMsg");
+
+  form.addEventListener("submit", function (e) {
+
+    const email = document.querySelector('input[name="email"]').value.trim().toLowerCase();
+
+    errorDiv.innerText = "";
+
+    const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,}$/;
+
+    // Email format validation
+    if (!pattern.test(email)) {
+      e.preventDefault();
+      errorDiv.innerText = "Please enter a valid email address.";
+      return;
+    }
+
+    // Block gmail
+    if (email.endsWith("@gmail.com")) {
+      e.preventDefault();
+      errorDiv.innerText = "Please use your business email address.";
+      return;
+    }
+
+  });
+
+});
+</script>
+
+<!-- Salesforce Form Handler Script (MUST BE LAST) -->
+<script async 
+src="https://de1738916339978.my.site.com/lp/assets/scripts/external-form-handler-host.min.js"
+onload="SFDCFormHandler.init('https://de1738916339978.my.site.com/lp')">
+</script>
+
+</body>
+</html>
